@@ -29,4 +29,8 @@ sudo bash -c 'echo "export QT_SCALE_FACTOR=2" >> /root/.zshrc'
 sudo bash -c 'echo "export XCURSOR_SIZE=36" >> /root/.zshrc'
 echo "/root/.zshrc updated."
 
+sed -i '/^export XCURSOR_SIZE=/d' ~/.xsessionrc
+echo 'export XCURSOR_SIZE=36' >> ~/.xsessionrc
+xfconf-query -c xsettings -p /Gtk/CursorThemeSize -s 36
+
 echo "All configurations applied. Please log out and log back in for changes to take effect."
